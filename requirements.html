@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lumen</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="light-switch">light</button>
+
+  <header class="header">
+    <nav class="navbar">
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">home</a></li>
+        <li><a href="gallery.html">gallery</a></li>
+        <li><a href="guide.html">guide</a></li>
+        <li><a href="requirements.html">submission requirements</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="content page">
+    <h1>shipping requirements</h1>
+    <p>what your repo needs and what reviewers check for.</p>
+    <h3>what shipping means:</h3>
+    <p>shipping is making your project something other people can open, understand and rebuild (that means a public repository on github!). a project that only exists on your laptop has not shipped, and a reviewer cannot approve what they cannot see.</p>
+    <h3>your repository needs:</h3>
+    <ol>
+        <li>a README that has enough text and photos in it. this means 3 photos (pcb, schematic, and a 3D render!), and a quick description of your project.</li>
+        <ul>
+            <li><a href="https://hwdocs.hackclub.dev/shipping/101/#4-write-a-readmemd-about-your-project">how to write a good readme!</a></li>
+            <li>a good structure to follow is: what your project is, why you made it, how it works, photos, and then a small tabular BOM at the end</li>
+        </ul>
+        <li>kicad files (project, board and schematic source files (.kicad_pro, .kicad_pcb, .kicad_sch) and a bom.csv, detailing the parts needed and their purpose.</li>
+        <li>gerbers (a .zip is fine) </li>
+        <li>recommended: an organized folder structure and a bom table in the README.</li>
+    <p><a href="https://github.com/dipa-cotton/blinky-duck/">here's an example of a great repo!</a></p>
+    <h1>build requirements</h1>
+    <h3>what you need to submit</h3>
+    <p>-  photos of your build</p>
+    <p>-  track the time you spent building</p>
+    <p>-  any issues you ran into</p>
+    <p>-  any improvements you made</p>
+    <h3>logging a build</h3>
+    <p>use a a written entry, a lapse timelapse, or both. for lapses, point your camera at what you're working on, not at your face.</p>
+    <p>when journaling, add tons of pictures! your journal entries should have at least 2 pictures per hour logged. for example: show the board before and after soldering, the parts before and after sanding, etc!</p>
+  </div>
+  <div>
+
+  
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+
+    const lightSwitch = document.querySelector("#light-switch");
+    const root = document.documentElement;
+
+    function setLights(off) {
+      root.classList.toggle("lights-off", off);
+      lightSwitch.textContent = off ? "dark" : "light";
+      localStorage.setItem("lights", off ? "off" : "on");
+    }
+
+    setLights(localStorage.getItem("lights") === "off");
+    lightSwitch.addEventListener("click", () => {
+      setLights(!root.classList.contains("lights-off"));
+    });
+  </script>
+  <div class="footer-copyright">
+  <footer>made with ♡ by @dipa </footer>
+  <footer>© 2026 Hack Club. 501(c)(3) nonprofit (EIN: 81-2908499)</footer>
+  </div>
+  <script src="footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+/* ---------- colours: change these to re-theme the whole site ---------- */
+:root {
+  --bg-1: #ffe45c;      /* top-left of the gradient */
+  --bg-2: #ffb81c;      /* bottom-right of the gradient */
+  --glow: #fffbe0;      /* light behind the logo */
+  --ray: rgba(255, 255, 255, 0.2);
+  --text: #4a2c00;
+  --button: #4a2c00;
+  --button-text: #ffe45c;
+  --shadow: rgba(74, 44, 0, 0.5);
+}
+
+/* lights off: a dark room with one warm lamp */
+:root.lights-off {
+  --bg-1: #2e1f05;
+  --bg-2: #171003;
+  --glow: #8a6208;
+  --ray: rgba(255, 215, 64, 0.04);
+  --text: #ffe27a;
+  --button: #ffd21f;
+  --button-text: #2e1f05;
+  --shadow: rgba(255, 210, 31, 0.45);
+}
+
+/* ---------- base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: linear-gradient(to bottom right, var(--bg-1), var(--bg-2)) fixed;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+
+/* glow + sun rays shining out from behind the logo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 16rem, var(--glow), transparent 32rem),
+    repeating-conic-gradient(from 0deg at 50% 16rem,
+      var(--ray) 0deg 10deg, transparent 10deg 20deg);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* ---------- buttons ---------- */
+button,
+.button {
+  display: inline-block;
+  margin: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--button);
+  color: var(--button-text);
+  box-shadow: 1px 1px 10px var(--shadow);
+  font: inherit;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover,
+.button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 28px 6px var(--glow);
+}
+
+/* the light switch, top left */
+body > button {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  z-index: 10;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 1.125rem;
+}
+
+/* ---------- header + nav ---------- */
+.header {
+  text-align: center;
+}
+
+.navbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 4.75rem;
+  padding: 0 1.75rem 0 8rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.top-banner {
+  display: block;
+  width: min(86%, 760px);
+  max-height: 55vh;
+  margin: 1rem auto 0;
+  object-fit: contain;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+/* ---------- page content ---------- */
+.content {
+  max-width: 1008px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 5rem;
+  text-align: center;
+}
+
+/* use <div class="content page"> for left-aligned text (guide, faq) */
+.content.page {
+  max-width: 44rem;
+  text-align: left;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3.25rem, 10vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  margin: 3rem 0 1rem;
+  font-size: 2.25rem;
+}
+
+.content > h1 + p {
+  margin: 0.5rem 0 2rem;
+  font-size: 1.75rem;
+}
+
+.content img {
+  max-width: 100%;
+  border-radius: 24px;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  body {
+    font-size: 1.2rem;
+  }
+
+  .navbar {
+    position: relative;
+    padding: 0 1.25rem;
+  }
+
+  .menu-toggle {
+    display: block;
+    padding: 0.5rem;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 1.25rem;
+    z-index: 10;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    background: var(--button);
+    color: var(--button-text);
+    box-shadow: 1px 1px 10px var(--shadow);
+    text-align: left;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.5rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ---------- footer ---------- */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2rem;
+  margin-top: auto;   /* keeps it at the bottom on short pages */
+  padding: 1.5rem;
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 1.125rem;
+}
+.footer-copyright {
+  text-align: center;
+  padding: 0.3rem;
+  font-size: 0.75rem;
+}

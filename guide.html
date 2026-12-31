@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>guide | lumen</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 2px solid var(--text); text-align: left; vertical-align: top; }
+    li { margin-bottom: 0.5rem; }
+    .content.page img { display: block; margin: 1.5rem auto; }
+    .placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 16rem; margin: 1.5rem 0; padding: 1.5rem;
+      border: 3px dashed var(--text); border-radius: 24px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <button id="light-switch">light</button>
+
+  <header class="header">
+    <nav class="navbar">
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">home</a></li>
+        <li><a href="gallery.html">gallery</a></li>
+        <li><a href="guide.html">guide</a></li>
+        <li><a href="requirements.html">submission requirements</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="content page">
+    <h1>make a blinky board!</h1>
+    <p>let's get started! no experience or code needed. this guide was made by @dipa, inspired by the blinky board guide from sta</p>
+
+    <!-- swap this div for: <img src="images/guide-finished.png" alt="the finished board, lit up"> -->
+    <p> here's the final board, lit up!</p>
+    <img src="images/done.webp" alt="the final lit board">
+    <p> here's the finished schematic :D </p>
+    <img src="images/schematic-finished.png" alt="the schematic">
+
+      <nav class="toc" aria-label="table of contents">
+      <strong>on this page</strong>
+      <ul>
+        <li><a href="#intro">downloads and github</a></li>
+        <li><a href="#how-it-works">how it works</a></li>
+        <li><a href="#whats-on-the-board">what's on the board</a></li>
+        <li><a href="#draw-the-circuit">1. draw the circuit</a></li>
+        <li><a href="#wire-it-up">2. wire it up</a></li>
+        <li><a href="#footprints">3. assign footprints</a></li>
+        <li><a href="#pcb-time">4. pcb time</a></li>
+        <li><a href="#get-it-made">5. get it made</a></li>
+        <li><a href="#not-lighting-up">not lighting up?</a></li>
+      </ul>
+    </nav>
+    <h2 id="intro">downloads and github</h2>
+    <p>make sure to download <a href="https://github.com/">github</a> and <a href="https://www.kicad.org/">kicad!</a></p>
+    <p>make a github account, and once you're logged in, create a repository!</p>
+    <p>you MUST have: a name, a nice description of what you're planning to build, make it public, and enable a README!</p>
+    <img src="images/repo.webp" alt="repository button">
+</p>
+     <h2 id="how-it-works">how it works</h2>
+    <p>in this board, we'll be using 2 ICs (or integrated circuits :D). the <strong>555 timer</strong> is kind of like a heartbeat: it sends out a steady stream of pulses. the <strong>CD4017 counter</strong> listens, and each pulse moves its power to the next of its ten outputs. when there's an LED on each output, the light moves down the line, pretty cool!</p>
+    <p>turning the knob changes how quickly the capacitor fills and empties, which changes how fast the 555 beats.</p>
+
+    <h2 id="whats-on-the-board">what's on the board</h2>
+    <table>
+      <tr><th>part</th><th>how many</th><th>what it's for</th></tr>
+      <tr><td>NE555P timer</td><td>1</td><td>makes the pulses</td></tr>
+      <tr><td>CD4017 counter</td><td>1</td><td>picks which LED is on</td></tr>
+      <tr><td>LEDs</td><td>10</td><td>the light!</td></tr>
+      <tr><td>1 kΩ resistor</td><td>1</td><td>part of the timing</td></tr>
+      <tr><td>470 Ω resistor</td><td>1</td><td>protects the LEDs</td></tr>
+      <tr><td>100 kΩ potentiometer</td><td>1</td><td>the speed knob</td></tr>
+      <tr><td>10 µF electrolytic capacitor</td><td>1</td><td>sets the speed range</td></tr>
+      <tr><td>10 nF capacitor</td><td>1</td><td>keeps the 555 steady</td></tr>
+      <tr><td>2-pin header</td><td>1</td><td>5V and ground in</td></tr>
+    </table>
+    <img src="images/parts.webp" alt="parts">
+
+    <h2 id="draw-the-circuit">1. draw the circuit</h2>
+    <p>install <a href="https://www.kicad.org/">kicad</a> (it's free!) start a new project by going File -> new project, and choosing your name/folder for the project, and open the schematic editor. </p>
+    <img src="images/kicad.png" alt="kicad menu">
+    <p>double click your schematic to start working! PCBs have 2 parts: a schematic (which is basically like a wiring diagram), and a pcb, which is the layout of the board and what's actually going to be manufactured.</p>
+    <p>schematics don't determine where everything is placed or the length or width of wire, it just shows how things connect.</p>
+    <p>you should see something like the image below- it's called a schematic editor and this is how we will make our circuit diagram!</p>
+    <img src="images/schematic-editor.webp" alt="schematic editor">
+    <p>again, here are the parts we're going to be using!</p>
+    <img src="images/parts.webp" alt="parts">
+    <p>resistors - restrict current flow</p>
+    <p>capacitors - store charge/electrical energy</p>
+    <p>LEDs (light emitting diodes) - light up using current</p>
+    <p>ICs - do the logic (timing and controlling our LEDs)</p>
+    <p>potentiometers - get range input and adjust resistance</p>
+    <p>in a schematic, parts are shown with symbols.</p>
+    <p>press <strong>A</strong> to add a part! then search for the component you need to get the right symbol. (ex: "NE555P”, then click it!)</p>
+    <img src="images/search.webp" alt="searching for a symbol">
+    <p>then place it on the schematic.</p>
+    <p>now, you have to find all of the components you need! all of these are in the kit shipped to you :D</p>
+    <p>- NE555P (this is your 555 IC which is famous in circuitry)</p>
+    <p>- CD4017 (this is your main 4017 IC. it controls all of the LED's flashing given an input from the 555)</p>
+    <p>- Conn_01x02_Socket / Conn_01x01_Socket (this is your header, or little pins which you will use to power your circuit. you need 2 off these. additionally, there is another little header which you can use for debugging your circuit)</p>
+    <p>- C_Polarized (this is an electrolytic capacitor, it is directional (meaning that positive and negative sides matter), so be careful when wiring!)</p>
+    <p>- C (this is a normal capacitor)</p>
+    <p>- R (this is a 1k ohm resistor and 470 ohm resistor)</p>
+    <p>-> to change the value of the resistor, double click the resistor, change the value, then click ok.</p>
+    <p>- RV (this is a potentiometer otherwise known as a variable resistor. You can use this to control the speed of the flashes)</p>
+    <p>- LED (this is your light emitting diode)</p>
+    <p>after placing everything, you should have something like this!</p>
+    <img src="images/components.webp" alt="components in the schematic">
+    <h2 id="wire-it-up">2. wire it up</h2>
+    <p>make sure to use <a href="https://www.baldengineer.com/kicad-bus-labels-and-global-labels.html">labels</a> to keep your schematic clean.</p>
+    <p>start with the power. lets zoom in on our connector and connect one of the pins to +5V (or <a href="https://theengineeringmindset.com/what-is-voltage/"> 5 volts of power</a>)</p>
+    <p>now, let's connect the other pin to <a href="https://www.realpars.com/blog/electrical-grounding">ground.</a> ground is abbreviated to gnd here, and is connected to the negative terminal of a battery or power supply, acting as the main return path for current.</p>
+    <p> we add the symbols for +5V and gnd by clicking <strong>A</strong> and searching for them, then placing them.</p>
+    <p>finally, we click <strong>W</strong> (for wire) and connect pins as so:</p>
+    <img src="images/power.png" alt="power wiring">
+    <p>yay! now, let's wire the 555. there are three different modes: astable, monostable, and bistable.</p>
+    <p> astable mode produces a continuous oscillating signal. in this configuration, the 555 timer repeatedly toggles its output between high and low states, with both the frequency and pulse width adjustable. this mode basically just makes the timer act like a blinking light. it keeps switching ON and OFF again and again, without needing you to press anything. we will be using this mode, as it lets the LED blink at a speed we can adjust.</p>
+    <p>here's a little roadmap of what we're about to do:</p></p>
+    <ul>
+      <li>Pins 8 and 4 go to 5V. Pin 1 goes to ground.</li>
+      <li>The 1 kΩ resistor goes from 5V to pin 7.</li>
+      <li>The potentiometer goes between pin 7 and pin 6. Join its middle leg to one of its outer legs.</li>
+      <li>Connect pin 2 to pin 6.</li>
+      <li>The 10 µF capacitor goes from pin 6 to ground, with its minus side on ground.</li>
+      <li>The 10 nF capacitor goes from pin 5 to ground.</li>
+      <li>Pin 3 is the output. It goes to pin 14 of the CD4017.</li>
+    </ul>
+    <p> and here's the general schematic! now, let's wire it up :D</p>
+    <img src="images/general-555.webp" alt="schematic of the 555 wiring">
+    <p>after everything, this is what it should look like. see the funny tag things? those are called labels! you can add them to parts and wires by clicking <strong>L</strong>. it acts as an invisible portal to connect wires to each other without getting messy.</p>
+    <img src="images/guide-555.webp" alt="schematic of the 555 wiring">
+    <p> now, let's shift our attention to the CD4017. we need a way to connect LEDs to the timer IC, but there's no GPIOs on the 555 timer! (GPIO pins stand for general purpose input output, and are used for input and output signals. here, we'll use them to control our LEDs!)</p>
+    <p>so, we use the CD4017, aka an IO  expander, to control the LEDs instead.</p>
+    <p>connect everything as follows:</p>
+    <p>- VDD to +5v</p>
+    <p>- VSS to GND</p>
+    <p>- CLK to Q from the NE555P (clock input from 555 timer)</p>
+    <p>- CLEN to GND (this is the clock inhibit, a control signal that pauses or freezes the operation of a digital circuit by blocking incoming clock pulses. we do not need this for this circuit. )</p>
+    <p>- RESET to GND (this is the reset. When set HIGH, the counter immediately resets. )</p>
+    <p>- cout to not connected (click Q, and connect it to the no-flag symbol. this would be used to connect more IO expanders, but we do not need this. it looks like a an x in the side bar!)</p>
+    <p> next, connect GPIO Q0-Q9 to the anode (triangle side) of individual LEDs. then, drag one wire across all of their cathodes (the end after the line) together through a single 470 Ω resistor to ground. this resistor is needed to limit the current flowing through whichever LED is active at a given time. The minimum resistance can be estimated using the formula:</p>
+    <p>R = (V_supply - V_f) / I</p>
+    <p>where V_supply is 5V, V_f is the LED forward voltage, and I is the desired current.</p>
+    <p>power-limiting resistors prevent excessive current that could damage the LED or the driving IC. standard resistor values such as 220 Ω, 330 Ω, or 470 Ω are commonly used depending on brightness and power budget. lower resistance = more current = brighter LEDs, while higher resistance = less current = dimmer LEDs, conserveing power, and extending component life.</p>
+    <p>now, it should look something like this!</p>
+    <img src="images/guide-cd4017.webp" alt="schematic of the CD4017 and LEDs">
+    <p>now, let's run the electrical rules check before we move on. it makes sure that everything's connected, and finds forgotten wires for you.</p>
+    <img src="images/erc.png" alt="ERC check">
+    <img src="images/ercc.png" alt="ERC check">
+
+    <h2 id="footprints">3. assign footprints</h2>
+    <p> now, lets assign footprints to each symbol, so our components can be placed on the pcb!</p>
+    <p> usually, footprints can be found by checking the component's datasheet. a quick search online should bring the right one up.</p>
+    <p> unfortunately,the CD4017 footprint is not included in KiCad by default. let's fix that!</p>
+    <p> 1. go to <a href="https://sso.ultralibrarian.com/Account/Login?ReturnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dnative_ul_app_client%26redirect_uri%3Dhttps%253A%252F%252Fapp.ultralibrarian.com%252Fsignin-oidc%26response_type%3Did_token%26scope%3Dopenid%2520profile%26response_mode%3Dform_post%26nonce%3D639342732848469652.Nzg4MzY0ZmItYjI0NS00ODJkLWFkYWEtMDI3ODQ5MzcyNTZjMTdlZDg3MTYtYmRiOS00ODY4LWIxOTItMjc4NmUxNTRiYjM0%26state%3DCfDJ8KWOy8S7VURHg6aOQxpp01GE2smr5o4lqvKTs_GN4HzFesnpmOhYp32Ymh5HAOQJVg4WUrPxbXQ8Ja1oaM37zUBmUvgRv1KOzJrOCGHTg2TajNCUEHjDs_LqNe0g4mQqc7oMZHhr9ZOevn9MI8FqNreRI482TtsXaJx6EtJZR9ZAoXkFF47KVz8ho30RnKlgWQf4iQsEcoqsB64vSroyVo3qkKeIjWg4Fi73g80qROSl1egYdkKBYCMAshEIyrapNgdvuav_XTRiI6tmC6XzQ6sqaCDd7dmSdNYj2IgqhqJ4SNlDGy3GAWJBRWYVn-jubHX624rrrTt2ag3DoLe5dHoJg7yt0jyedAp-JCoHHL3Hqgj0b3H-mDyoQTtPdSQmUNRRUO8gmpD3EoIu8f41DEw%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.0.1.0"> the Texas Instruments CD4017BE Export Page </a> and create an account.</p>
+    <p> 2. download the footprint (click download now, select kicad as the cad format, choose v6+, and download.)</p>
+    <p> 3. go to your downloads folder in your file manager, and make a new folder called .pretty wherever you want (just make sure you can find it.) move the .kicad_mod file into it.</p>
+    <p> 4. in KiCad, go to Preferences (it's at the top close to file), click Manage Footprint Libraries, and add your new folder! (click the plus, name it something like CD4017 so you can find it, choose the file path, and save!)</p>
+    <p> now, to assign footprints, click the table looking thing in the top bar. (see the image below.) click each symbol and choose the footprint from the library. once you're done, it should look something like this!</p>
+    <img src="images/bar.png" alt="footprint assigner symbol">
+    <img src="images/guide-footprints.png" alt="assigned footprints">
+    <p>download the bill of materials! (click export.) we'll be using this later :D then click Apply, Save Schematic & Continue, then OK.</p>
+    <img src="images/export-bom.png" alt="buttons to click">
+    <p> YAY we're done with our schematic! now it's pcb time heheheheh >:D</p>
+    <h2 id="pcb-time">4. pcb time</h2>
+    <p> click this button, (update PCB from schematic) or click F8 to sync changes to your PCB! you can do this anytime you want to refresh the PCB with the latest schematic updates.</p>
+    <p> first, create a custom board outline. click the Edge.Cuts layer on the right side.</p>
+    <img src="images/guide-edgecuts.png" alt="edge cuts layer">
+    <p>make SURE your board is less than 100 x 100 mm. this is because shipping prices skyrocket like crazy if it's even just a tiny bit bigger.</p>
+    <p> now, use the tools on the right sidebar (line, arc, etc.) to draw your board outline. MAKE SURE IT'S CLOSED! it should form a translucent white layer on the inside if it's correctly closed.</p>
+    <p> OR </p>
+    <p> use a custom image!</p>
+    <ol>
+      <li>convert the image to a DXF file using an image-to-DXF converter</li>
+      <li>create a 100x100 mm box as a reference.</li>
+      <li>import the DXF into KiCad on the Edge.Cuts layer.</li>
+      <li>use the measuring tool to determine the correct scale.</li>
+      <li>scale the outline down so it fits within 100 mm.</li>
+      <li>at the end, it may look something like this:</li>
+    </ol>
+    <img src="images/guide-outline.webp" alt="board outline">
+    <br>
+    <h3> now let's talk about PCBs!</h3>
+    <p> a PCB is made out of multiple layers. our boards are “two layers,” meaning that they have two layers of copper.</p>
+    <p> the layers include:</p>
+    <ul>
+        <li>top and bottom solder mask: the white ink where you can do art</li>
+        <li>top and bottom copper layer: the layers where you make your copper wires</li>
+        <li>substrate: The actual plastic (usually green) which makes up your board</li>
+        <li>vias: the tunnels which connect the top and bottom copper layers</li>
+    </ul>
+    <img src="images/guide-layers.webp" alt="pcb layers">
+    <p>now, let's move our components onto the board. drag them into the board outline, and move them around to shorten the ratlines, or the light blue lines that connect them.</p>
+    <p><strong>tip: place everything based on what shortens the blue lines, and what makes them not cross!</strong></p>
+    <p> use <strong>R</strong> to rotate parts</p>
+    <p> make sure to save often! (ctrl+s or cmd+s)</p>
+    <p> now it's time to route the PCB! hit X on your keyboard and click anything with a thin blue line poking out of it. It should dim the entire screen, show you which direction you need to go with a thin blue line and highlight the destination.</p>
+    <img src="images/guide-routing.webp" alt="routing">
+    <p> keep traces short and avoid sharp 90 degree corners!!! join the highlighted points together.</p>
+    <p> if there isn't enough space on the front side, or there is a trace already present that is blocking you, you can route on the back side. click B.Cu on the right side bar to route on the back side of the board.</p>
+    <img src="images/bcu.png" alt="back side">
+    <p> if there's just one trace blocking you, you can use a via to go around it. the via will make a tiny hole through the board and connect you to the back side. It will flip the board for you and allow you to continue the same trace on the back.</p>
+    <p> wires and pads of different colors (except golden) can't be connected together directly! you must via to the other side.</p>
+    <img src="images/guide-via.webp" alt="via routing">
+    <p> tip: use a <a href="https://www.youtube.com/watch?v=DNTgrTukltw">ground plane</a> to help with routing and to reduce noise. that's what the red and blue layers are for! it's not necessary, but looks nice and is easy to set up!</p>
+    <p> once you're done, it should look something like this! make sure to save :D</p>
+    <img src="images/guide-final.png" alt="final board">
+    <p> want to customize your board? use the silkscreen layer! click f.silkscreen (for the front, b.silkscreen for the back) and add text or shapes!</p>
+    <img src="images/guide-silkscreen.webp" alt="silkscreen text">
+    <p> wanna be a bit fancier? use the kicad image converter, and copy images to your board!</p>
+    <img src="images/guide-image.png" alt="kicad image converter">
+    <p>your board is gorgeous wowoowow</p>
+    <img src="images/guide-finalfinal.png" alt="board with silkscreen">
+    <p>once there's no more blue lines, you're done routing! check using the design rules checker (DRC) in the top bar to make sure there's no errors or missing connections!</p>
+    <img src="images/guide-drc.webp" alt="drc">
+    <p> using the output, correct any errors. this can be confusing, so remember: you can always ask for help!</p>
+    <p> common errors:</p>
+    <ul>
+      <li>track and copper errors (clearance violations, track width, annular rings)</li>
+      <li>via errors (diameter, micro vias, blind/buried vias)</li>
+      <li>pad and footprint errors (pad-to-pad, hole clearances)</li>
+      <li>edge and board outline errors (copper edge clearance, silkscreen issues)</li>
+      <li>zone errors (copper slivers, starved thermals, unconnected items)</li>
+      <li>net and connection errors (missing connections, net conflicts)</li>
+      <li>courtyard errors (overlaps, missing courtyards)</li>
+    </ul>
+    <p> make sure to fix them! silkscreen issues can usually be ignored. search up how to fix your error, or ask for help!</p>
+    <p> now, to see our 3D render, click View > 3D Viewer to see your finished work! (or, alt + 3/option+3)</p></p>
+    <img src="images/guide-render.png" alt="kicad 3D render">
+    <h2 id="get-it-made">5. get it made</h2>
+    <p> now, lets order our board. get the following files from your kicad project:</p>
+    <ol>
+        <li>In your PCB editor do File → Fabrication Outputs → Gerbers (.gbr)</li>
+        <li>Set an output folder (e.g., a new "Gerbers" folder)</li>
+        <li>Select necessary layers (Generally already selected)</li>
+        <li>Click Plot</li>
+        <li>Click Generate Drill Files</li>
+        <li>compress the files into a zip folder!</li>
+    </ol>
+    <p>now, upload the gerber and drill zip file to a board maker such as <a href="https://jlcpcb.com/">JLCPCB</a>. </p>
+    <img src="images/jlcpcb.webp" alt="JLCPCB quote">
+    <p>the default settings are fine, so just pick a color.</p>
+    <img src="images/jlcpcb-settings.webp" alt="JLCPCB settings">
+    <p> you'll get an instant quote! change the shipping method to Global Standard Direct (or Air Registered Mail if it is cheaper), and take a screenshot + save it! (this is very important).</p>
+    <img src="images/shipping.webp" alt="JLCPCB quote price">
+    <p>let's make a quick bill of materials! remember that BOM we downloaded earlier? let's edit that!</p>
+    <p>open the BOM.csv in a spreadsheet app, and delete the columns of DNP, Exclude from BOM, and Exclude from Board.</p>
+    <p>for each item, add a column for item name (specify what the component IS "like capacitor, CD4017"), and another column for purpose (what purpose it serves in your board). it should be pretty easy! then save it as BOM.csv :D</p>
+    <p>(in the future, when you make more projects, BOMs will be SUPERRR important! you'll have to provide a distributor, price, and quanitity, but don't worry about that for this project, cuz you'll be getting a kit.)</p>
+    <h2>uploading to github</h2>
+    <p>go back to the GitHub repo you created at the start.</p>
+    <p>click Add File → Upload files</p>
+    <img src="images/guide-upload.webp" alt="uploading files">
+    <p>drag in:</p>
+    <ul>
+        <li>your 3 screenshots (pcb, schematic, render)</li>
+        <li>.kicad_pro (KiCad project file)</li>
+        <li>.kicad_sch (schematic file)</li>
+        <li>.kicad_pcb (board file)</li>
+        <li>gerber zip</li>
+        <li>BOM.csv</li>
+    </ul>
+    <p>now, click commit changes.</p>
+    <img src="images/guide-committ.webp" alt="commit changes">
+    <p> make folders to make it easier to find items! click <strong>.</strong> (yes, the period symbol) when you're just in your repository, and it'll pull up a VSC-like IDE. on the left panel, there's a button for you to make folders.  drag files into them! you can also edit your readme here. then, go into source control, add a message, and click commit and push, which will push your changes to github. just not required though!</p>
+    <img src="images/guide-folders.png" alt="folders in repo">
+    <img src="images/source-control.png" alt="pushing to github">
+    <p>finally, update your readme. add in the 3 screenshots you took, what your project is, why you made it, how it works, and then the screenshot of the quote you saved from JLCPCB.</p>
+    <p><a href="https://hwdocs.hackclub.dev/shipping/101/#4-write-a-readmemd-about-your-project">-> how to write a good readme!</a></p>
+    <img src="images/edit-readme.webp" alt="edit readme">
+    <p> YAY YOU'RE DONE!!! good job :D and welcome to the world of electrical engineering. be proud of your project!!</p>
+    <p> once your project is reviewed, you can order the board and then once the kit and board arrive, you can...</p>
+
+
+    <h2 id="solder-it">4. solder it!</h2>
+    <p><strong>stay safe:</strong> a soldering iron is hot enough to burn you instantly. work somewhere with fresh air (or with a fume extractor), put the iron back in its stand every time, and wash your hands afterward.</p>
+    <ol>
+      <li>start with the shortest parts (resistors) and finish with the tallest.</li>
+      <li>match the notch on each chip to the notch drawn on the board.</li>
+      <li>check the direction of every LED and the electrolytic capacitor. they are polarized, which means positive and negative sides matter.</li>
+      <li>connect 5V and ground, turn the knob, and enjoy the light :D</li>
+    </ol>
+
+    <h2 id="not-lighting-up">not lighting up?</h2>
+    <ul>
+      <li><strong>nothing at all:</strong> unplug it, then check that 5V and ground aren't swapped and both chips face the right way.</li>
+      <li><strong>one LED is dark:</strong> it's probably backwards or has a loose solder joint.</li>
+      <li><strong>one LED stays on:</strong> the counter isn't getting pulses. Check the wire from 555 pin 3 to CD4017 pin 14.</li>
+      <li><strong>all of them look lit:</strong> it may just be running too fast to see. Turn the knob.</li>
+    </ul>
+    <p>enjoy your board!!!</p>
+
+    </div>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+
+    // light switch: remembers your choice between pages
+    const lightSwitch = document.querySelector("#light-switch");
+    const root = document.documentElement;
+
+    function setLights(off) {
+      root.classList.toggle("lights-off", off);
+      lightSwitch.textContent = off ? "dark" : "light";
+      localStorage.setItem("lights", off ? "off" : "on");
+    }
+
+    setLights(localStorage.getItem("lights") === "off");
+    lightSwitch.addEventListener("click", () => {
+      setLights(!root.classList.contains("lights-off"));
+    });
+  </script>
+    <div class="footer-copyright">
+  <footer>made with ♡ by @dipa </footer>
+  <footer>© 2026 Hack Club. 501(c)(3) nonprofit (EIN: 81-2908499)</footer>
+</body>
+  <script src="footer.js"></script>
+</html>

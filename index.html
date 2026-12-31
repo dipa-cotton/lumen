@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lumen</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="light-switch">light</button>
+
+  <header class="header">
+    <nav class="navbar">
+      <div class="menu-toggle" id="menu-toggle">☰</div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">home</a></li>
+        <li><a href="gallery.html">gallery</a></li>
+        <li><a href="guide.html">guide</a></li>
+        <li><a href="requirements.html">submission requirements</a></li>
+      </ul>
+    </nav>
+    <img src="images/lumen.png" class="top-banner" alt="lumen logo">
+  </header>
+
+  <div class="content">
+    <h1>lumen</h1>
+    <p>the power of BLINKY (board)!</p>
+    <a class="button" href="guide.html">see the guide</a>
+    <a class="button" href="gallery.html">see the gallery</a>
+    <h2>how it works:</h2>
+    <p>1. run this workshop with your club!</p>
+    <p>2. share your lights, and submit for approval!</p>
+    <p>3. have kits shipped to your club for building!</p>
+    <p>4. finish the builds, and submit for coins :D</p>
+  </div>
+  <div>
+
+  </div>
+  <a class="button" href="https://clubs.hackclub.com/workshops">run a workshop</a>
+  <a class="button" href="requirements.html">requirements</a>
+  <a class="button" href="https://forms.hackclub.com/boba-website">submit - random link rn</a>
+
+  
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+
+    const lightSwitch = document.querySelector("#light-switch");
+    const root = document.documentElement;
+
+    function setLights(off) {
+      root.classList.toggle("lights-off", off);
+      lightSwitch.textContent = off ? "dark" : "light";
+      localStorage.setItem("lights", off ? "off" : "on");
+    }
+
+    setLights(localStorage.getItem("lights") === "off");
+    lightSwitch.addEventListener("click", () => {
+      setLights(!root.classList.contains("lights-off"));
+    });
+  </script>
+  <div class="footer-copyright">
+  <footer>made with ♡ by @dipa </footer>
+  <footer>© 2026 Hack Club. 501(c)(3) nonprofit (EIN: 81-2908499)</footer>
+  </div>
+  <script src="footer.js"></script>
+</body>
+</html>
