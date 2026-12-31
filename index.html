@@ -44,6 +44,52 @@
   <a class="button" href="https://clubs.hackclub.com/workshops">run a workshop</a>
   <a class="button" href="requirements.html">requirements</a>
   <a class="button" href="https://forms.hackclub.com/boba-website">submit - random link rn</a>
+  <!DOCTYPE html>
+<div class="stickers">
+  <img class="sticker" src="orph.png" alt="" draggable="false"
+       style="--x: 75%; --y: 35%; --w: 150px; --r: 5deg"> -->
+  <img class="sticker" src="sleep.png" alt="" draggable="false"
+       style="--x: 75%; --y: 35%; --w: 150px; --r: 5deg"> -->
+</div>
+
+<script>
+  const board = document.querySelector(".stickers");
+  const clamp = (n, max) => Math.min(Math.max(n, 0), max);
+  let topZ = 1;
+
+  board.querySelectorAll(".sticker").forEach((el) => {
+    let grab = null;
+
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      grab = {
+        x: e.clientX - (r.left + r.width / 2),
+        y: e.clientY - (r.top + r.height / 2),
+      };
+      el.setPointerCapture(e.pointerId);
+      el.style.zIndex = ++topZ;
+      el.classList.add("dragging");
+    });
+
+    el.addEventListener("pointermove", (e) => {
+      if (!grab) return;
+      const b = board.getBoundingClientRect();
+      const x = clamp(e.clientX - grab.x - b.left, b.width);
+      const y = clamp(e.clientY - grab.y - b.top, b.height);
+      el.style.left = (x / b.width) * 100 + "%";
+      el.style.top = (y / b.height) * 100 + "%";
+    });
+
+    const drop = () => {
+      grab = null;
+      el.classList.remove("dragging");
+    };
+    el.addEventListener("pointerup", drop);
+    el.addEventListener("pointercancel", drop);
+  });
+</script>
 
   
 
