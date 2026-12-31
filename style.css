@@ -64,6 +64,33 @@ a:hover {
   outline-offset: 4px;
 }
 
+.stickers { position: fixed; inset: 0; }
+
+  .sticker {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w, 120px);
+    font-size: 80px;
+    text-align: center;
+    translate: -50% -50%;
+    rotate: var(--r, 0deg);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: scale .15s, rotate .15s;
+    filter:
+      drop-shadow(4px 0 0 white) drop-shadow(-4px 0 0 white)
+      drop-shadow(0 4px 0 white) drop-shadow(0 -4px 0 white)
+      drop-shadow(0 4px 6px rgb(0 0 0 / .25));
+  }
+  .sticker:hover { scale: 1.06; }
+  .sticker.dragging {
+    cursor: grabbing;
+    scale: 1.14;
+    rotate: calc(var(--r, 0deg) + 4deg);
+  }
+
 button,
 .button {
   display: inline-block;
