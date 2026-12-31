@@ -64,8 +64,12 @@ a:hover {
   outline-offset: 4px;
 }
 
-.stickers { position: fixed; inset: 0; }
-
+.stickers {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
   .sticker {
     position: absolute;
     left: var(--x);
@@ -76,6 +80,7 @@ a:hover {
     translate: -50% -50%;
     rotate: var(--r, 0deg);
     cursor: grab;
+    pointer-events: auto;
     touch-action: none;
     user-select: none;
     transition: scale .15s, rotate .15s;
