@@ -1,8 +1,7 @@
-/* ---------- colours: change these to re-theme the whole site ---------- */
 :root {
-  --bg-1: #ffe45c;      /* top-left of the gradient */
-  --bg-2: #ffb81c;      /* bottom-right of the gradient */
-  --glow: #fffbe0;      /* light behind the logo */
+  --bg-1: #ffe45c;
+  --bg-2: #ffb81c;
+  --glow: #fffbe0;
   --ray: rgba(255, 255, 255, 0.2);
   --text: #4a2c00;
   --button: #4a2c00;
@@ -10,7 +9,6 @@
   --shadow: rgba(74, 44, 0, 0.5);
 }
 
-/* lights off: a dark room with one warm lamp */
 :root.lights-off {
   --bg-1: #2e1f05;
   --bg-2: #171003;
@@ -22,7 +20,6 @@
   --shadow: rgba(255, 210, 31, 0.45);
 }
 
-/* ---------- base ---------- */
 * {
   box-sizing: border-box;
 }
@@ -42,7 +39,6 @@ body {
   line-height: 1.5;
 }
 
-/* glow + sun rays shining out from behind the logo */
 body::before {
   content: "";
   position: fixed;
@@ -68,7 +64,6 @@ a:hover {
   outline-offset: 4px;
 }
 
-/* ---------- buttons ---------- */
 button,
 .button {
   display: inline-block;
@@ -91,7 +86,6 @@ button:hover,
   box-shadow: 0 0 28px 6px var(--glow);
 }
 
-/* the light switch, top left */
 body > button {
   position: absolute;
   top: 1rem;
@@ -102,7 +96,6 @@ body > button {
   font-size: 1.125rem;
 }
 
-/* ---------- header + nav ---------- */
 .header {
   text-align: center;
 }
@@ -143,7 +136,6 @@ body > button {
   50% { transform: translateY(-10px); }
 }
 
-/* ---------- page content ---------- */
 .content {
   max-width: 1008px;
   margin: 0 auto;
@@ -151,7 +143,6 @@ body > button {
   text-align: center;
 }
 
-/* use <div class="content page"> for left-aligned text (guide, faq) */
 .content.page {
   max-width: 44rem;
   text-align: left;
@@ -186,7 +177,6 @@ h2 {
   border-radius: 24px;
 }
 
-/* ---------- phones ---------- */
 @media (max-width: 720px) {
   body {
     font-size: 1.2rem;
@@ -234,7 +224,6 @@ h2 {
     transition: none !important;
   }
 }
-/* ---------- footer ---------- */
 body {
   display: flex;
   flex-direction: column;
@@ -249,7 +238,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem 2rem;
-  margin-top: auto;   /* keeps it at the bottom on short pages */
+  margin-top: auto;
   padding: 1.5rem;
   background: var(--button);
   color: var(--button-text);
